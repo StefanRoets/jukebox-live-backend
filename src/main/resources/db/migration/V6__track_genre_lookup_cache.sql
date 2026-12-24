@@ -1,0 +1,1 @@
+ALTER TABLE tracks ADD COLUMN genre_last_checked_at TIMESTAMP WITH TIME ZONE;
