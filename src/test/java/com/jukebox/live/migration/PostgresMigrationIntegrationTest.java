@@ -58,6 +58,7 @@ public class PostgresMigrationIntegrationTest {
                 .dataSource(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword())
                 .locations("classpath:db/migration")
                 .baselineOnMigrate(true)
+                .cleanDisabled(false)
                 .load();
     }
 
@@ -203,7 +204,7 @@ public class PostgresMigrationIntegrationTest {
         String longDescription = "Queued: " + "A".repeat(300);
         jdbcTemplate.update(
                 "INSERT INTO credit_transactions (id, user_id, party_id, amount, type, description, created_at) " +
-                "VALUES (gen_random_uuid(), gen_random_uuid(), gen_random_uuid(), -1, 'SPEND', ?, NOW())",
+                "VALUES (gen_random_uuid(), NULL, NULL, -1, 'SPEND', ?, NOW())",
                 longDescription
         );
 
